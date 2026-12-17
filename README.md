@@ -41,3 +41,20 @@
 **English** — A single-file, offline checker for spreadsheet order-line IDs. It identifies repeated IDs, overlaps and IDs unique to each export. Paste only ID columns, one value per line. Run locally without dependencies. Review quantities and cancellations against the original orders before sending anything.
 
 [Try in English](https://baljugalpi.spacev-7383.chatgpt.site/check/en) or [save the standalone English file](https://github.com/kjd1374/baljugalpi-check/releases/latest/download/baljugalpi-check-en.html). You can use it for free for your store’s internal operations. Each list can contain up to 5,000 rows. There is no account or trial period. Source code is available here for inspection.
+
+## Check the example
+
+Choose **Try example** and **Compare IDs**. You should get seven distinct IDs.
+
+| Group | Example IDs | What to check |
+| --- | --- | --- |
+| New IDs | `P-0006`, `P-0007` | Check the current order status before including either line. |
+| In both | `P-0001`, `P-0002`, `P-0004` | A matching ID can still hide a changed quantity. |
+| Duplicates | `P-0005` | Inspect rows 4 and 5 of the current export. |
+| Missing now | `P-0003` | Check date filters and cancellations before taking action. |
+
+For a second test, paste only line IDs from one store and date range. Leave out names, addresses and phone numbers. Avoid putting real exports in a public issue.
+
+### Related tool
+
+[Order Recheck](https://baljugalpi.spacev-7383.chatgpt.site/order-recheck) has a worked example with two supplier drafts and a free downloadable Excel review. The optional offline CSV tool starts at US$1 on Toku. The ID checker in this repository stays free.
