@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; connect-src 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Baljugalpi Check | Find duplicate order lines in two spreadsheets</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1100px;padding:0 32px 60px;font:16px/1.58 -apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:#f6f9f5;color:#142e25;word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.025em}
+body,h1,h2,h3,p{margin-block:0}header,.actions,.brand,.bottom{display:flex;align-items:center;gap:14px}
+header,.bottom{justify-content:space-between;flex-wrap:wrap}header{min-height:80px;border-bottom:1px solid #d5e2d7}
+a{color:inherit}.brand{color:inherit;text-decoration:none;letter-spacing:-.06em;font-size:23px;font-weight:800;gap:9px}.mark{width:32px}
+.brand span,.flag{font-size:14px;letter-spacing:-.025em;color:#204c32;background:#dff0b2;padding:3px 9px;border-radius:8px}
+h1{font-size:clamp(28px,4.1vw,45px);letter-spacing:-.055em;line-height:1.24;margin:40px 0 10px;font-weight:790}
+h2{font-size:22px;line-height:1.28;letter-spacing:-.04em}p,small{color:#51645b}small{display:block;font-size:14px}
+button,textarea{font:inherit;color:inherit;letter-spacing:inherit}button{cursor:pointer;padding:9px 16px;background:#fff;border:1px solid #cedbd3;border-radius:11px;font-weight:680}
+button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #dc731c;outline-offset:2px}
+button:hover{background:#f0f5ee}.primary{background:#13563e;color:white;padding:11px 22px;border-color:#13563e}.primary:hover{background:#103b2c}
+#clear{background:none;border:none;text-decoration:underline;text-underline-offset:4px;padding-inline:3px}
+.line{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:7px}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:28px 0 14px}label{font-size:18px;font-weight:720}textarea{min-height:214px;width:100%;display:block;resize:vertical;border:1px solid #c0d4c4;border-radius:15px;padding:16px 20px;background:white;font:16px/1.55 ui-monospace,monospace}
+.bottom{gap:12px}.actions{flex-wrap:wrap;gap:12px}#error,.warning{color:#834111;font-weight:630}#error:not(:empty),.warning:not(:empty){margin-top:18px;padding:14px 16px;border-radius:12px;background:#ffeed3}
+#result{margin-top:30px;background:white;border:1px solid #dae6dc;border-radius:20px;padding:25px}
+#tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}#tabs button{text-align:left;padding:13px 16px;border:2px solid transparent;background:#f2f6f2}
+#tabs button[aria-pressed="true"]{background:#e4f0d9;border-color:#22603e}#tabs b{display:block;font-weight:780;letter-spacing:-.03em;font-size:24px}
+#description{margin-bottom:15px;font-size:15px}table{width:100%;border-collapse:collapse;text-align:left;table-layout:fixed}th,td{padding:9px 11px;border-bottom:1px solid #e2e9e2}th:first-child{width:43%}th{background:#f2f6f3;font-size:14px}td:first-child{font-family:ui-monospace,monospace}
+#pages{display:flex;justify-content:center;align-items:center;gap:13px;margin-top:12px}#pages:empty{display:none}
+details{margin-top:28px;color:#40584a;border-top:1px solid #d2dfd2;padding:18px 0}summary{cursor:pointer;font-weight:670}details p{margin-top:10px}
+[hidden]{display:none!important}footer{font-size:14px;color:#5e7166}
+@media(max-width:720px){body{padding:0 17px 38px}header{min-height:65px}.brand{font-size:20px;gap:5px}.mark{width:27px}.flag{font-size:12px}h1{margin:26px 0 10px}.columns{grid-template-columns:1fr;gap:15px;margin-top:20px}textarea{min-height:127px;padding:12px 15px}.actions{width:100%;gap:13px}.primary{flex:1}#result{padding:15px}#tabs{grid-template-columns:1fr 1fr;gap:8px}#tabs button{padding:10px 11px;font-size:14px}#tabs b{font-size:21px}th,td{padding:8px 5px;font-size:13px}th:first-child{width:39%}}
+html[lang=en] body{word-break:normal;letter-spacing:-.01em}html[lang=en] h1{letter-spacing:-.046em}
+@media(max-width:450px){html[lang=en] .flag{display:none}html[lang=en] .actions{gap:9px}html[lang=en] .actions button{font-size:14px;padding-inline:9px}html[lang=en] button#clear{padding-inline:0}}
+</style>
+</head>
+<body>
+<header id="top"><a href="#top" class="brand" aria-label="Back to the top"><svg class="mark" viewBox="0 0 36 38" fill="none" aria-hidden="true"><rect x="1" y="3" width="30" height="31" rx="8" fill="#C5E776" transform="rotate(-6 16 18.5)"/><rect x="6" y="5" width="29" height="32" rx="7.5" fill="#14583F"/><path d="M13 14h15M13 19h7" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="m16 26 3 2.8 7-7" stroke="#E3F799" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Baljugalpi <span>Check</span></a>
+<span class="flag">Runs locally</span></header>
+<main>
+<h1>Did you already send that order?</h1>
+<p>Paste <strong>one column of order-line IDs</strong> from each spreadsheet. Skip the header, names, addresses and all other customer details.</p>
+<div class="columns">
+<div><div class="line"><label for="earlier">Previously sent</label><small id="earlierCount">0 rows</small></div>
+<textarea id="earlier" autocomplete="off" spellcheck="false" autocapitalize="none" aria-describedby="earlierCount" placeholder="IDs already sent to suppliers"></textarea></div>
+<div><div class="line"><label for="current">Current export</label><small id="currentCount">0 rows</small></div>
+<textarea id="current" autocomplete="off" spellcheck="false" autocapitalize="none" aria-describedby="currentCount" placeholder="All IDs, including earlier orders"></textarea></div>
+</div>
+<div class="bottom"><small>Up to 5,000 rows per list. Case and leading zeros matter.</small>
+<div class="actions"><button id="clear">Clear</button><button id="example">Try example</button><button id="compare" class="primary">Compare IDs</button></div></div>
+<p role="alert" id="error"></p>
+<section id="result" hidden><h2 id="head" tabindex="-1">Unique IDs by group</h2>
+<p class="warning" id="warning"></p>
+<div id="tabs" aria-label="Counts by group"></div>
+<p id="description" aria-live="polite"></p>
+<table><thead><tr><th>Order-line ID</th><th>Sent rows</th><th>Current rows</th></tr></thead><tbody id="rows"></tbody></table>
+<div id="pages"></div>
+</section>
+<details><summary>How to read the results</summary>
+<p>Use exports from the same store and period. This comparison checks IDs only. Verify cancellations, quantities, shipping addresses and supplier details in the source orders before you send anything.</p>
+<p>Rows start at 1. Blank lines count towards row positions but are ignored when matching. Add one to the row number if the original sheet had a one-line header. Each repeated ID appears once in the duplicates group, even if it also appears in the other list.</p>
+<p>Use IDs stored as text. Zeros or digits lost when a spreadsheet converted an ID to a number cannot be recovered. The tool does not upload your input or save it to browser storage. Clear both lists when finished.</p></details>
+</main><footer>Baljugalpi Check 1.0 · Works offline without an account.</footer>
+<script>
+'use strict'
+const el=id=>document.getElementById(id)
+const categories=[
+ ['New IDs','Only in the current export. Check the order status and quantities before sending.'],
+ ['In both','Once in each list. Verify any changes to the original order.'],
+ ['Duplicates','Repeated within at least one list. Check the rows shown before sending.'],
+ ['Missing now','Only in the earlier list. Check dates, filters and cancellations.']
+]
+const lines=text=>text.split(/\r\n?|\n/)
+const names=['Previously sent','Current export']
+const analyze=(left,right)=>{
+  const ids=new Map()
+  for(const [i,text] of [left,right].entries()){
+    if(text.length>505000)throw Error(names[i]+' exceeds the input limit.')
+    if(text.includes('\t'))throw Error(names[i]+' contains tabs. Copy only one column of IDs.')
+    const cells=lines(text)
+    if(cells.at(-1)==='')cells.pop()
+    if(cells.length>5000)throw Error(names[i]+' can contain up to 5,000 rows.')
+    let count=0
+    cells.forEach((cell,j)=>{
+      if(/[\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/.test(cell))throw Error(names[i]+', row '+(j+1)+'. Remove invisible characters before comparing.')
+      const id=cell.trim()
+      if(!id)return
+      if(!/^[\p{L}\p{N}][\p{L}\p{N}_.:/-]{0,99}$/u.test(id)||/^(?:상품주문번호|주문번호|주문상세번호|품목주문번호|주문행번호|orderlineid|orderid|lineitemid|lineid)$/i.test(id)||/^\d+(\.\d+)?e[-+]?\d+$/i.test(id))
+        throw Error(names[i]+', row '+(j+1)+'. Paste the original text ID without a header or scientific notation.')
+      if(!ids.has(id))ids.set(id,[[],[]])
+      ids.get(id)[i].push(j+1)
+      count++
+    })
+    if(!count)throw Error(names[i]+' needs at least one order-line ID.')
+  }
+  const groups=[[],[],[],[]]
+  for(const [id,[a,b]] of ids){
+    const k=a.length>1||b.length>1?2:a.length&&b.length?1:b.length?0:3
+    groups[k].push([id,a,b])
+  }
+  return groups
+}
+let groups,active=0,page=0
+function draw(){
+  const items=groups[active],size=25
+  el('tabs').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===active)))
+  el('description').textContent=categories[active][1]+' '+(items.length?'':'No matches.')
+  el('rows').replaceChildren()
+  for(const [id,a,b] of items.slice(page*size,(page+1)*size)){
+    const row=el('rows').insertRow()
+    for(const val of [id,a.join(', ')||'—',b.join(', ')||'—'])row.insertCell().textContent=val
+  }
+  el('pages').replaceChildren()
+  const max=Math.ceil(items.length/size)
+  if(max>1){
+    const move=(title,delta)=>{
+      const b=document.createElement('button')
+      b.textContent=title
+      b.onclick=()=>{page+=delta;draw();el('description').scrollIntoView({block:'start'})}
+      return b
+    }
+    if(page)el('pages').append(move('Previous',-1))
+    el('pages').append((page+1)+' / '+max)
+    if(page+1<max)el('pages').append(move('Next',1))
+  }
+}
+function resetResults(){
+  groups=null
+  el('error').textContent=el('warning').textContent=''
+  el('result').hidden=true
+  for(const id of ['rows','pages','tabs'])el(id).replaceChildren()
+  for(const id of ['current','earlier']){
+    const n=lines(el(id).value).filter(l=>l.trim()).length
+    el(id+'Count').textContent=n.toLocaleString('en')+(n===1?' row':' rows')
+  }
+  el('example').disabled=!!(el('earlier').value||el('current').value)
+  el('example').hidden=el('example').disabled
+}
+el('earlier').oninput=el('current').oninput=resetResults
+el('clear').onclick=()=>{
+  el('earlier').value=el('current').value=''
+  resetResults()
+  el('earlier').focus()
+}
+el('example').onclick=()=>{
+  el('earlier').value='P-0001\nP-0002\nP-0003\nP-0004'
+  el('current').value='P-0001\nP-0002\nP-0004\nP-0005\nP-0005\nP-0006\nP-0007'
+  resetResults()
+}
+el('compare').onclick=()=>{
+  resetResults()
+  try{groups=analyze(el('earlier').value,el('current').value)}
+  catch(e){el('error').textContent=e.message;return}
+  if(!groups.some(g=>g.some(([,a,b])=>a.length&&b.length)))el('warning').textContent='No IDs overlap. Check that both exports cover the same store and period.'
+  categories.forEach(([name],i)=>{
+    const b=document.createElement('button')
+    const n=document.createElement('b')
+    n.textContent=groups[i].length.toLocaleString('en')
+    b.append(name,n)
+    b.onclick=()=>{active=i;page=0;draw()}
+    el('tabs').append(b)
+  })
+  page=0
+  active=groups[2].length?2:groups.findIndex(g=>g.length)
+  el('result').hidden=false
+  draw()
+  el('head').focus()
+  el('result').scrollIntoView({block:'nearest'})
+}
+window.addEventListener('pagehide',()=>{el('earlier').value=el('current').value='';resetResults()})
+</script>
+</body></html>

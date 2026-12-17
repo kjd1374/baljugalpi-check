@@ -2,7 +2,7 @@
 
 오전에 발주한 상품주문번호와 오후 누적 주문을 대조합니다. 엑셀 수식, 회원 가입, 서버 연결 없이 HTML 파일 하나로 실행됩니다.
 
-**[무료 HTML 받기](https://github.com/kjd1374/baljugalpi-check/releases/latest/download/baljugalpi-check.html)**　·　[가상 주문으로 더 자세한 대조 과정 보기](https://baljugalpi.spacev-7383.chatgpt.site/?from=board#watch)
+[온라인에서 바로 대조](https://baljugalpi.spacev-7383.chatgpt.site/check)　·　[English](https://baljugalpi.spacev-7383.chatgpt.site/check/en)　·　**[무료 HTML 받기](https://github.com/kjd1374/baljugalpi-check/releases/latest/download/baljugalpi-check.html)**　·　[가상 주문으로 더 자세한 대조 과정 보기](https://baljugalpi.spacev-7383.chatgpt.site/?from=board#watch)
 
 ## 사용 방법
 
@@ -38,4 +38,6 @@
 
 ---
 
-**English** — A Korean-language, single-file, offline checker for spreadsheet order-line IDs. It identifies repeated IDs, overlaps and IDs unique to each export. Paste only ID columns, one value per line. Run locally without dependencies. Review quantities and cancellations against the original orders before sending anything.
+**English** — A single-file, offline checker for spreadsheet order-line IDs. It identifies repeated IDs, overlaps and IDs unique to each export. Paste only ID columns, one value per line. Run locally without dependencies. Review quantities and cancellations against the original orders before sending anything.
+
+[Try in English](https://baljugalpi.spacev-7383.chatgpt.site/check/en) or [save the standalone English file](https://github.com/kjd1374/baljugalpi-check/releases/latest/download/baljugalpi-check-en.html). You can use it for free for your store’s internal operations. Each list can contain up to 5,000 rows. There is no account or trial period. Source code is available here for inspection.
